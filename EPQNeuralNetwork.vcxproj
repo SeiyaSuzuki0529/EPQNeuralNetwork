@@ -128,6 +128,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="EPQNeuralNetwork.cpp" />
+    <ClCompile Include="NN.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NN.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
