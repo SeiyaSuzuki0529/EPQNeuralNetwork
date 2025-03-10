@@ -2,10 +2,34 @@
 //
 
 #include <iostream>
+#include "NN.h"
 
 int main()
 {
     std::cout << "Hello World!\n";
+    NN nn = NN(4, 8, 2, 2);
+    NN nn2 = NN(4, 8, 2, 2);
+    for (int l = 0; l < 1; l++) {
+        float* output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
+        for (int i = 0; i < 2; i++) {
+            std::cout << output[i] << "\n";
+        }
+    }
+    for (int l = 0; l < 1; l++) {
+        float* output = nn2.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
+        for (int i = 0; i < 2; i++) {
+            std::cout << output[i] << "\n";
+        }
+    }
+    nn.Save("nnbefore.txt");
+    nn2.Load("nnbefore.txt");
+    for (int l = 0; l < 1; l++) {
+        float* output = nn2.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
+        for (int i = 0; i < 2; i++) {
+            std::cout << output[i] << "\n";
+        }
+    }
+    nn2.Save("nnafter.txt");
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
