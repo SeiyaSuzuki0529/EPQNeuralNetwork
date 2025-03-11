@@ -125,10 +125,16 @@ public:
 		return o_neuron;
 	}
 	float Update(float lrate, float* d_output) {
-		float* i_error, o_error;
+		if ((sizeof(d_output) / sizeof(d_output[0])) != n_output) {
+			cout << "parameter size does not match" << endl;
+			exit(0);
+		}
+		float* o_error;
 		float** h_error;
-		i_error = new float[n_input];
-
+		o_error = new float[n_output];
+		for (int i = 0; i < n_output; i++) {
+			o_error[i] = ;
+		}
 	}
 	void Save(string filename) {
 		ofstream MyFile(filename);
