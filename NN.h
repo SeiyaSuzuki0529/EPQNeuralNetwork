@@ -128,7 +128,7 @@ public:
 		if ((sizeof(d_output) / sizeof(d_output[0])) != n_output) {
 			cout << "parameter size does not match" << endl;
 			exit(0);
-		}
+		} 
 		float* o_error;
 		float** h_error;
 		o_error = new float[n_output];
