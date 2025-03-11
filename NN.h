@@ -129,7 +129,7 @@ public:
 			cout << "parameter size does not match" << endl;
 			exit(0);
 		} 
-		float* o_error;
+		float* o_error; 
 		float** h_error;
 		o_error = new float[n_output];
 		for (int i = 0; i < n_output; i++) {
