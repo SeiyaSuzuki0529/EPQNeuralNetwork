@@ -135,6 +135,22 @@ public:
 		for (int i = 0; i < n_output; i++) {
 			o_error[i] = d_output[i] - o_neuron[i];
 		}
+		h_error = new float* [n_layer];
+		for (int i = 0; i < n_layer; i++) {
+			h_error[i] = new float[n_hidden];
+		}
+		for (int i = 0; i < n_layer; i++) {
+			for (int k = 0; k < n_hidden; k++) {
+				h_error[i][k] = 0.0;
+			}
+		}
+
+		for (int i = 0; i < n_hidden; i++) {
+			for (int k = 0; k < n_output; k++) {
+				ho_weight[i][k] += (lrate * o_error[k] * h_neuron[n_layer - 1][i])
+			}
+		}
+
 	}
 	void Save(string filename) {
 		ofstream MyFile(filename);
