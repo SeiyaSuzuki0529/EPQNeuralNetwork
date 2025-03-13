@@ -6,16 +6,18 @@
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    std::cout << "Before Learn\n";
     NN nn = NN(4, 8, 2, 2);
     float* output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
     for (int i = 0; i < 2; i++) {
         std::cout << output[i] << "\n";
     }
-    std::cout << "Hello World!\n";
     nn.Save("nnbefore.txt");
+
+    std::cout << "Learning\n";
     std::cout << nn.Update(1.0f, new float[2] {0.5f, 0.5f}) << "\n";
-    std::cout << "Hello World!\n";
+
+    std::cout << "After Learn\n";
     output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
     for (int i = 0; i < 2; i++) {
         std::cout << output[i] << "\n";

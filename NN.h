@@ -132,6 +132,7 @@ public:
 		o_error = new float[n_output];
 		for (int i = 0; i < n_output; i++) {
 			o_error[i] = d_output[i] - o_neuron[i];
+			cout << "error" << i << ":" << o_error[i] << endl;
 		}
 
 		h_error = new float* [n_layer];
