@@ -125,32 +125,77 @@ public:
 		return o_neuron;
 	}
 	float Update(float lrate, float* d_output) {
+		cout << sizeof(d_output) / sizeof(d_output[0]) << endl;
 		if ((sizeof(d_output) / sizeof(d_output[0])) != n_output) {
 			cout << "parameter size does not match" << endl;
 			exit(0);
 		} 
+
 		float* o_error; 
 		float** h_error;
+		int ttlerror, rtnerror;
+
 		o_error = new float[n_output];
 		for (int i = 0; i < n_output; i++) {
 			o_error[i] = d_output[i] - o_neuron[i];
 		}
+
 		h_error = new float* [n_layer];
 		for (int i = 0; i < n_layer; i++) {
 			h_error[i] = new float[n_hidden];
 		}
-		for (int i = 0; i < n_layer; i++) {
+		for (int i = n_layer - 1; i != 0; i--) {
 			for (int k = 0; k < n_hidden; k++) {
-				h_error[i][k] = 0.0;
+				ttlerror = 0;
+				if (i == n_layer - 1) {
+					for (int o = 0; o < n_output; o++) {
+						ttlerror += ho_weight[k][o] * o_error[o]
+					}
+				}
+				else {
+					for (int o = 0; o < n_hidden; o++) {
+						ttlerror += hh_weight[i][k][o] * h_error[i+1][o];
+					}
+				}
+				h_error[i][k] = h_neuron[i][k] * (1 - h_neuron[i][k]) * ttlerror;
 			}
 		}
+
 
 		for (int i = 0; i < n_hidden; i++) {
 			for (int k = 0; k < n_output; k++) {
-				ho_weight[i][k] += (lrate * o_error[k] * h_neuron[n_layer - 1][i])
+				ho_weight[i][k] += (lrate * o_error[k] * h_neuron[n_layer - 1][i]);
 			}
 		}
 
+		for (int l = 1; l < n_layer; l++) {
+			for (int i = 0; i < n_hidden; i++) {
+				for (int k = 0; k < n_hidden; k++) {
+					hh_weight[l - 1][i][k] += (lrate * h_error[l][k] * h_neuron[][i]);
+				}
+			}
+		}
+
+		for (int i = 0; i < n_input; i++) {
+			for (int k = 0; k < n_hidden; k++) {
+				ih_weight[i][k] += (lrate * h_error[0][k] * i_neuron[i]);
+			}
+		}
+
+
+		rtnerror = 0;
+		for (int i = 0; i < n_output; i++) {
+			rtnerror += o_error[i] * o_error[i];
+		}
+		rtnerror /= 2 * n_output;
+
+		delete[] o_error;
+		for (int i = 0; i < n_layer; i++) {
+			delete[] h_error[i]; 
+		}
+		delete[] h_error; 
+
+		return rtnerror;
 	}
 	void Save(string filename) {
 		ofstream MyFile(filename);
