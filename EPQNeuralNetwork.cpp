@@ -6,23 +6,32 @@
 
 int main()
 {
+    NN nn = NN(2, 2, 2, 1);
     std::cout << "Before Learn\n";
-    NN nn = NN(4, 8, 2, 2);
-    float* output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
-    for (int i = 0; i < 2; i++) {
+    
+    float* output = nn.Forward(new float[2] { 2.0f, 3.0f }, 0.0f);
+    for (int i = 0; i < 1; i++) {
         std::cout << output[i] << "\n";
     }
-    nn.Save("nnbefore.txt");
 
     std::cout << "Learning\n";
-    std::cout << nn.Update(1.0f, new float[2] {0.5f, 0.5f}) << "\n";
+    float lrate = 1.0f;
+    float drate = 0.95f;
+    float a, b;
+    std::cout << nn.Update(lrate, new float[1] {5.0f}) << "\n";
+    for (int e = 0; e < 1000; e++) {
+        a = static_cast<float>(std::rand()) / RAND_MAX * 5.0;
+        b = static_cast<float>(std::rand()) / RAND_MAX * 5.0;
+        lrate *= drate;
+        output = nn.Forward(new float[2] { a, b }, lrate / 2);
+        std::cout << "error:"<< nn.Update(lrate, new float[1] {a + b}) << "\n";
+    }
 
     std::cout << "After Learn\n";
-    output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
-    for (int i = 0; i < 2; i++) {
+    output = nn.Forward(new float[2] { 2.0f, 3.0f }, 0.0f);
+    for (int i = 0; i < 1; i++) {
         std::cout << output[i] << "\n";
     }
-    nn.Save("nnafter.txt");
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
