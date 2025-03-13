@@ -14,9 +14,9 @@ int main()
     }
     std::cout << "Hello World!\n";
     nn.Save("nnbefore.txt");
-    //std::cout << nn.Update(1.0f, new float[2] {0.5f, 0.5f}) << "\n";
+    std::cout << nn.Update(1.0f, new float[2] {0.5f, 0.5f}) << "\n";
     std::cout << "Hello World!\n";
-    float* output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
+    output = nn.Forward(new float[4] { 2.0f, 3.0f, 2.0f, 1.0f }, 0.0f);
     for (int i = 0; i < 2; i++) {
         std::cout << output[i] << "\n";
     }

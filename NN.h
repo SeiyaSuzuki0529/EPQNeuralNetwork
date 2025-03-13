@@ -124,7 +124,7 @@ public:
 
 		return o_neuron;
 	}
-	/*float Update(float lrate, float* d_output) {
+	float Update(float lrate, float* d_output) {
 		float* o_error; 
 		float** h_error;
 		int ttlerror, rtnerror;
@@ -190,7 +190,7 @@ public:
 		delete[] h_error; 
 
 		return rtnerror;
-	}*/
+	}
 	void Save(string filename) {
 		ofstream MyFile(filename);
 		MyFile << n_input << "," << n_hidden << "," << n_layer << "," << n_output << "\n";
