@@ -180,9 +180,9 @@ public:
 
 		rtnerror = 0;
 		for (int i = 0; i < n_output; i++) {
-			rtnerror += o_error[i] * o_error[i];
+			rtnerror += o_error[i];
 		}
-		rtnerror /= 2 * n_output;
+		rtnerror /= n_output;
 
 		delete[] o_error;
 		for (int i = 0; i < n_layer; i++) {
