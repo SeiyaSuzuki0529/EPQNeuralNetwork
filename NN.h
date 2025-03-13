@@ -124,13 +124,7 @@ public:
 
 		return o_neuron;
 	}
-	float Update(float lrate, float* d_output) {
-		cout << sizeof(d_output) / sizeof(d_output[0]) << endl;
-		if ((sizeof(d_output) / sizeof(d_output[0])) != n_output) {
-			cout << "parameter size does not match" << endl;
-			exit(0);
-		} 
-
+	/*float Update(float lrate, float* d_output) {
 		float* o_error; 
 		float** h_error;
 		int ttlerror, rtnerror;
@@ -149,7 +143,7 @@ public:
 				ttlerror = 0;
 				if (i == n_layer - 1) {
 					for (int o = 0; o < n_output; o++) {
-						ttlerror += ho_weight[k][o] * o_error[o]
+						ttlerror += ho_weight[k][o] * o_error[o];
 					}
 				}
 				else {
@@ -171,7 +165,7 @@ public:
 		for (int l = 1; l < n_layer; l++) {
 			for (int i = 0; i < n_hidden; i++) {
 				for (int k = 0; k < n_hidden; k++) {
-					hh_weight[l - 1][i][k] += (lrate * h_error[l][k] * h_neuron[][i]);
+					hh_weight[l - 1][i][k] += (lrate * h_error[l][k] * h_neuron[l-1][i]);
 				}
 			}
 		}
@@ -196,7 +190,7 @@ public:
 		delete[] h_error; 
 
 		return rtnerror;
-	}
+	}*/
 	void Save(string filename) {
 		ofstream MyFile(filename);
 		MyFile << n_input << "," << n_hidden << "," << n_layer << "," << n_output << "\n";
