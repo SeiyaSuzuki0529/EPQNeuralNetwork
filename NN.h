@@ -227,7 +227,7 @@ public:
 		ofstream MyFile(filename);
 		MyFile << n_input << "," << n_hidden << "," << n_layer << "," << n_output << "\n";
 
-		for (int i = 0; i < n_input; i++) {
+		for (int i = 0; i < n_input - 1; i++) {
 			MyFile << i_neuron[i] << ",";
 		}
 		MyFile << i_neuron[n_input - 1] << "\n";
@@ -237,7 +237,7 @@ public:
 			}
 			MyFile << h_neuron[i][n_hidden - 1] << "\n";
 		}
-		for (int i = 0; i < n_output; i++) {
+		for (int i = 0; i < n_output - 1; i++) {
 			MyFile << o_neuron[i] << ",";
 		}
 		MyFile << o_neuron[n_output - 1];

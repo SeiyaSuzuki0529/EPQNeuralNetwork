@@ -16,8 +16,8 @@ int main()
     nn.Save("beforelearnin.txt");
 
     std::cout << "Learning\n";
-    float lrate = 1.0f;
-    float drate = 0.95f;
+    float lrate = 0.5f;
+    float drate = 0.99f;
     float a, b;
     std::cout << nn.Update(lrate, new float[1] {5.0f}) << "\n";
     for (int e = 0; e < 1000; e++) {
@@ -29,10 +29,11 @@ int main()
     }
 
     std::cout << "After Learn\n";
-    output = nn.Forward(new float[2] { 1.0f, 1.0f }, 0.0f);
+    output = nn.Forward(new float[2] { 10.0f, 10.0f }, 0.0f);
     for (int i = 0; i < 1; i++) {
         std::cout << output[i] << "\n";
     }
+    nn.SaveNeuron("Nstate.txt");
     nn.Save("afterlearnin.txt");
 }
 
