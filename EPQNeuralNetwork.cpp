@@ -21,7 +21,7 @@ int main()
     float a, b;
     nn.SaveNeuron("Nbstate.txt");
     std::cout << nn.Update(lrate, new float[1] {5.0f}) << "\n";
-    for (int e = 0; e < 1000; e++) {
+    for (int e = 0; e < 0; e++) {
         a = static_cast<float>(std::rand()) / RAND_MAX * 5.0;
         b = static_cast<float>(std::rand()) / RAND_MAX * 5.0;
         lrate *= drate;
@@ -30,7 +30,8 @@ int main()
     }
 
     std::cout << "After Learn\n";
-    output = nn.Forward(new float[2] { 10.0f, 10.0f }, 0.0f);
+    nn.SaveNeuron("Nbfstate.txt");
+    output = nn.Forward(new float[2] { 1.0f, 1.0f }, 0.0f);
     for (int i = 0; i < 1; i++) {
         std::cout << output[i] << "\n";
     }

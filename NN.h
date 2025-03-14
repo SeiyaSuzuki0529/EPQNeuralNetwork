@@ -127,7 +127,7 @@ public:
 	float Update(float lrate, float* d_output) {
 		float* o_error; 
 		float** h_error;
-		int ttlerror;
+		float ttlerror;
 		float rtnerror;
 
 		o_error = new float[n_output];
@@ -139,9 +139,9 @@ public:
 		for (int i = 0; i < n_layer; i++) {
 			h_error[i] = new float[n_hidden];
 		}
-		for (int i = n_layer - 1; i != 0; i--) {
+		for (int i = n_layer - 1; i >= 0; i--) {
 			for (int k = 0; k < n_hidden; k++) {
-				ttlerror = 0;
+				ttlerror = 0.0f;
 				if (i == n_layer - 1) {
 					for (int o = 0; o < n_output; o++) {
 						ttlerror += ho_weight[k][o] * o_error[o];
@@ -167,6 +167,7 @@ public:
 			for (int i = 0; i < n_hidden; i++) {
 				for (int k = 0; k < n_hidden; k++) {
 					hh_weight[l - 1][i][k] += (lrate * h_error[l][k] * h_neuron[l-1][i]);
+					
 				}
 			}
 		}
@@ -178,7 +179,7 @@ public:
 		}
 
 
-		rtnerror = 0;
+		rtnerror = 0.0f;
 		for (int i = 0; i < n_output; i++) {
 			rtnerror += o_error[i] * o_error[i];
 		}
