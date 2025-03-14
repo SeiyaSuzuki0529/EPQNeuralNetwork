@@ -19,6 +19,7 @@ int main()
     float lrate = 0.5f;
     float drate = 0.99f;
     float a, b;
+    nn.SaveNeuron("Nbstate.txt");
     std::cout << nn.Update(lrate, new float[1] {5.0f}) << "\n";
     for (int e = 0; e < 1000; e++) {
         a = static_cast<float>(std::rand()) / RAND_MAX * 5.0;

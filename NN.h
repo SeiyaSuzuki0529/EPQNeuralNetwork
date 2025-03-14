@@ -231,6 +231,7 @@ public:
 			MyFile << i_neuron[i] << ",";
 		}
 		MyFile << i_neuron[n_input - 1] << "\n";
+
 		for (int i = 0; i < n_layer; i++) {
 			for (int k = 0; k < (n_hidden - 1); k++) {
 				MyFile << h_neuron[i][k] << ",";
