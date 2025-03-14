@@ -13,6 +13,7 @@ int main()
     for (int i = 0; i < 1; i++) {
         std::cout << output[i] << "\n";
     }
+    nn.Save("beforelearnin.txt");
 
     std::cout << "Learning\n";
     float lrate = 1.0f;
@@ -28,10 +29,11 @@ int main()
     }
 
     std::cout << "After Learn\n";
-    output = nn.Forward(new float[2] { 2.0f, 3.0f }, 0.0f);
+    output = nn.Forward(new float[2] { 1.0f, 1.0f }, 0.0f);
     for (int i = 0; i < 1; i++) {
         std::cout << output[i] << "\n";
     }
+    nn.Save("afterlearnin.txt");
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
